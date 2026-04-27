@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>VIP Engagement Invitation</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial;
+    overflow:hidden;
+}
+
+/* ===== Entrance Screen ===== */
+#entrance{
+    height:100vh;
+    background: url('https://i.imgur.com/3ZQ3ZQm.jpg') center/cover no-repeat;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    text-shadow:0 0 10px black;
+}
+
+button{
+    padding:15px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    background:#d63384;
+    color:white;
+    cursor:pointer;
+    margin-top:20px;
+}
+
+/* ===== Invitation ===== */
+#invitation{
+    display:none;
+    height:100vh;
+    background:linear-gradient(to right, #ffe6f0, #fff);
+    text-align:center;
+    padding-top:60px;
+}
+
+.box{
+    background:white;
+    width:360px;
+    margin:20px auto;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 0 20px rgba(0,0,0,0.2);
+}
+
+/* Flowers animation */
+.flower{
+    position:absolute;
+    top:-50px;
+    font-size:25px;
+    animation:fall 6s linear infinite;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh);
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- Entrance -->
+<div id="entrance">
+    <h1>🌹 Welcome to Our Special Day 🌹</h1>
+    <p>Click to enter the invitation</p>
+    <button onclick="openInvite()">Enter</button>
+</div>
+
+<!-- Invitation -->
+<div id="invitation">
+
+    <h1>💍 Engagement Invitation 💍</h1>
+
+    <div class="box">
+        <h2>Mahmoud ❤️ Marwa</h2>
+
+        <p>We are honored to invite you to our engagement ceremony</p>
+
+        <p><strong>Date:</strong> 10 May 2026</p>
+
+        <p>📍 Shubra Al Kheima</p>
+    </div>
+
+    <!-- Map -->
+    <iframe 
+        src="https://www.google.com/maps?q=Shubra%20Al%20Kheima&output=embed"
+        width="320" height="200"
+        style="border:0;border-radius:10px;">
+    </iframe>
+
+</div>
+
+<!-- Music -->
+<audio id="music" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8b2c3b8c5.mp3?filename=romantic-112191.mp3">
+</audio>
+
+<script>
+
+function openInvite(){
+    document.getElementById("entrance").style.display="none";
+    document.getElementById("invitation").style.display="block";
+    document.getElementById("music").play();
+    startFlowers();
+}
+
+// Falling flowers
+function startFlowers(){
+    for(let i=0;i<20;i++){
+        let f = document.createElement("div");
+        f.className="flower";
+        f.innerHTML="🌸";
+        f.style.left=Math.random()*100+"vw";
+        f.style.animationDuration=(3+Math.random()*5)+"s";
+        document.body.appendChild(f);
+    }
+}
+
+</script>
+
+</body>
+      </html>
